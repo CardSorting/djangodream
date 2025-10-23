@@ -200,8 +200,7 @@ SUPABASE_SERVICE_ROLE_KEY = config('SUPABASE_SERVICE_ROLE_KEY', default='')
 
 # Authentication backends
 AUTHENTICATION_BACKENDS = [
-    'apps.generator.auth_backends.CustomUserBackend',
-    'apps.generator.auth_backends.EmailBackend',
+    'apps.generator.auth_backends.SupabaseAuthBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 

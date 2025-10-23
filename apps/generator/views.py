@@ -245,41 +245,24 @@ def auth_login(request):
                 result = supabase_service.sign_in(email, password)
                 
                 if result['success']:
-                    # Create or get CustomUser
+                    # Create or get CustomUser (this is our Django User model)
                     custom_user, created = CustomUser.objects.get_or_create(
                         email=result['user'].email,
                         defaults={
                             'full_name': f"{result['user'].user_metadata.get('first_name', '')} {result['user'].user_metadata.get('last_name', '')}".strip() or None,
                             'subscription_plan': 'free',
                             'subscription_status': 'free',
+                            'is_active': True,
                         }
                     )
                     
                     # Update user data
                     custom_user.full_name = f"{result['user'].user_metadata.get('first_name', '')} {result['user'].user_metadata.get('last_name', '')}".strip() or None
+                    custom_user.is_active = True
                     custom_user.save()
                     
-                    # Create or get Django user for session management
-                    from django.contrib.auth.models import User
-                    user, created = User.objects.get_or_create(
-                        username=result['user'].email,
-                        defaults={
-                            'email': result['user'].email,
-                            'first_name': result['user'].user_metadata.get('first_name', ''),
-                            'last_name': result['user'].user_metadata.get('last_name', ''),
-                            'is_active': True,
-                        }
-                    )
-                    
-                    # Update Django user data
-                    user.email = result['user'].email
-                    user.first_name = result['user'].user_metadata.get('first_name', '')
-                    user.last_name = result['user'].user_metadata.get('last_name', '')
-                    user.is_active = True
-                    user.save()
-                    
-                    # Log user into Django session
-                    login(request, user)
+                    # Log the CustomUser into Django session
+                    login(request, custom_user, backend='apps.generator.auth_backends.SupabaseAuthBackend')
                     
                     # Store Supabase tokens in session
                     request.session['supabase_access_token'] = result.get('access_token')

@@ -114,27 +114,25 @@ def sign_in(request):
         if result['success']:
             # Log the user into Django session
             if result['user']:
-                # Create or get Django user
-                from django.contrib.auth.models import User
-                user, created = User.objects.get_or_create(
-                    username=result['user'].email,
+                # Create or get CustomUser (our Django User model)
+                from apps.generator.models import CustomUser
+                user, created = CustomUser.objects.get_or_create(
+                    email=result['user'].email,
                     defaults={
-                        'email': result['user'].email,
-                        'first_name': result['user'].user_metadata.get('first_name', ''),
-                        'last_name': result['user'].user_metadata.get('last_name', ''),
+                        'full_name': f"{result['user'].user_metadata.get('first_name', '')} {result['user'].user_metadata.get('last_name', '')}".strip() or None,
+                        'subscription_plan': 'free',
+                        'subscription_status': 'free',
                         'is_active': True,
                     }
                 )
                 
                 # Update user data
-                user.email = result['user'].email
-                user.first_name = result['user'].user_metadata.get('first_name', '')
-                user.last_name = result['user'].user_metadata.get('last_name', '')
+                user.full_name = f"{result['user'].user_metadata.get('first_name', '')} {result['user'].user_metadata.get('last_name', '')}".strip() or None
                 user.is_active = True
                 user.save()
                 
                 # Log user into Django session
-                login(request, user)
+                login(request, user, backend='apps.generator.auth_backends.SupabaseAuthBackend')
             
             return JsonResponse({
                 'success': True,
