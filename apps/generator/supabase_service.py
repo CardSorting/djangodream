@@ -17,14 +17,17 @@ class SupabaseService:
     
     def __init__(self):
         if not settings.SUPABASE_URL or not settings.SUPABASE_ANON_KEY:
-            raise ValueError("Supabase URL and ANON_KEY must be configured")
+            logger.warning("Supabase URL and ANON_KEY not configured")
+            self.supabase = None
+            return
         
         try:
-            # Try to create client with minimal options
+            # Create client with minimal options to avoid proxy issues
             self.supabase: Client = create_client(
                 settings.SUPABASE_URL,
                 settings.SUPABASE_ANON_KEY
             )
+            logger.info("Supabase client initialized successfully")
         except Exception as e:
             logger.error(f"Failed to create Supabase client: {str(e)}")
             # Fallback: create a mock client for development

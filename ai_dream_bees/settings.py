@@ -32,12 +32,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=lamb
 # Custom User Model
 AUTH_USER_MODEL = 'generator.CustomUser'
 
-# Authentication Backends
-AUTHENTICATION_BACKENDS = [
-    'apps.generator.auth_backends.CustomUserBackend',
-    'apps.generator.auth_backends.EmailBackend',
-    'django.contrib.auth.backends.ModelBackend',
-]
+# Authentication Backends (will be set later in the file)
 
 
 # Application definition
@@ -205,8 +200,8 @@ SUPABASE_SERVICE_ROLE_KEY = config('SUPABASE_SERVICE_ROLE_KEY', default='')
 
 # Authentication backends
 AUTHENTICATION_BACKENDS = [
-    'apps.generator.auth_backends.SupabaseAuthBackend',
-    'apps.generator.auth_backends.SupabaseTokenAuthBackend',
+    'apps.generator.auth_backends.CustomUserBackend',
+    'apps.generator.auth_backends.EmailBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 

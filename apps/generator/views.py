@@ -10,9 +10,12 @@ import json
 import time
 import requests
 import base64
+import logging
 from .models import Generation, CustomUser
 from .services import ComfyUIService, RunPodService
 from .supabase_service import SupabaseService
+
+logger = logging.getLogger(__name__)
 
 
 def home(request):
@@ -285,9 +288,12 @@ def auth_login(request):
                     messages.success(request, 'Successfully logged in!')
                     return redirect('generator:dashboard')
                 else:
-                    messages.error(request, result.get('error', 'Login failed'))
+                    error_msg = result.get('error', 'Login failed')
+                    logger.error(f"Supabase login failed for {email}: {error_msg}")
+                    messages.error(request, f'Login failed: {error_msg}')
             except Exception as e:
-                messages.error(request, 'Login failed. Please try again.')
+                logger.error(f"Login exception for {email}: {str(e)}")
+                messages.error(request, f'Login failed: {str(e)}')
         else:
             messages.error(request, 'Please provide both email and password.')
     
