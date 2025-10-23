@@ -1,0 +1,195 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}About - AI Dream Bees{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold">About AI Dream Bees</h1>
+                <p class="lead text-muted">Powerful AI content generation platform</p>
+            </div>
+            
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="h3 mb-4">What We Do</h2>
+                    <p class="lead">AI Dream Bees is a comprehensive platform that leverages cutting-edge artificial intelligence to generate stunning visual content. Our platform integrates with powerful AI models to create anime-style images and dynamic videos from simple text prompts.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Our AI Models</h3>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-palette text-primary"></i> Animagine XL v3.1
+                                    </h5>
+                                    <p class="card-text">A state-of-the-art SDXL-based model specifically designed for anime-style artwork generation. This 6.6GB model produces high-quality, detailed images perfect for character design, illustrations, and creative projects.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success"></i> SDXL-based architecture</li>
+                                        <li><i class="fas fa-check text-success"></i> 6.6GB model size</li>
+                                        <li><i class="fas fa-check text-success"></i> Anime-style output</li>
+                                        <li><i class="fas fa-check text-success"></i> High resolution images</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-film text-danger"></i> Wan2.2 Video Model
+                                    </h5>
+                                    <p class="card-text">An advanced image-to-video generation model that transforms static images into dynamic, engaging videos. Perfect for creating social media content, presentations, and creative video projects.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success"></i> Image-to-video conversion</li>
+                                        <li><i class="fas fa-check text-success"></i> Dynamic motion generation</li>
+                                        <li><i class="fas fa-check text-success"></i> High-quality output</li>
+                                        <li><i class="fas fa-check text-success"></i> Flexible parameters</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">API Integration</h3>
+                    <p>Our platform integrates with two powerful external APIs:</p>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="card border-primary">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-cloud"></i> ComfyUI API
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Endpoint:</strong> <code>https://cardsorting--comfyui-api-web.modal.run</code></p>
+                                    <p><strong>Authentication:</strong> None required</p>
+                                    <p><strong>Features:</strong></p>
+                                    <ul>
+                                        <li>Automatic cloud storage</li>
+                                        <li>600-second timeout</li>
+                                        <li>Free to use</li>
+                                        <li>Direct image URL returns</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card border-danger">
+                                <div class="card-header bg-danger text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-server"></i> RunPod API
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Endpoint:</strong> <code>https://api.runpod.ai/v2/4ysn9sekzaod9k</code></p>
+                                    <p><strong>Authentication:</strong> API key required</p>
+                                    <p><strong>Features:</strong></p>
+                                    <ul>
+                                        <li>Base64 video output</li>
+                                        <li>600-second timeout</li>
+                                        <li>Pay-per-use pricing</li>
+                                        <li>Async job processing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Technology Stack</h3>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fab fa-python fa-2x text-primary mb-2"></i>
+                                <h6>Django</h6>
+                                <small class="text-muted">Web framework</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-database fa-2x text-success mb-2"></i>
+                                <h6>SQLite</h6>
+                                <small class="text-muted">Database</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-code fa-2x text-info mb-2"></i>
+                                <h6>REST API</h6>
+                                <small class="text-muted">API framework</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fab fa-bootstrap fa-2x text-purple mb-2"></i>
+                                <h6>Bootstrap</h6>
+                                <small class="text-muted">Frontend framework</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-tasks fa-2x text-warning mb-2"></i>
+                                <h6>Celery</h6>
+                                <small class="text-muted">Task queue</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 border rounded">
+                                <i class="fas fa-memory fa-2x text-danger mb-2"></i>
+                                <h6>Redis</h6>
+                                <small class="text-muted">Cache & broker</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Features</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> User authentication and profiles</li>
+                                <li><i class="fas fa-check text-success"></i> Generation history tracking</li>
+                                <li><i class="fas fa-check text-success"></i> Favorites system</li>
+                                <li><i class="fas fa-check text-success"></i> RESTful API endpoints</li>
+                                <li><i class="fas fa-check text-success"></i> Real-time status updates</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> Responsive web interface</li>
+                                <li><i class="fas fa-check text-success"></i> Admin dashboard</li>
+                                <li><i class="fas fa-check text-success"></i> Error handling and logging</li>
+                                <li><i class="fas fa-check text-success"></i> File upload and storage</li>
+                                <li><i class="fas fa-check text-success"></i> API documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Getting Started</h3>
+                    <p>Ready to start generating amazing AI content? Here's how:</p>
+                    <ol>
+                        <li><strong>Generate Images:</strong> Use our ComfyUI integration to create anime-style images with just a text prompt</li>
+                        <li><strong>Create Videos:</strong> Transform your images into dynamic videos using the RunPod video generation API</li>
+                        <li><strong>Save & Share:</strong> Download your creations and add them to your favorites</li>
+                        <li><strong>Use the API:</strong> Integrate our generation capabilities into your own applications</li>
+                    </ol>
+                    
+                    <div class="text-center mt-5">
+                        <a href="{% url 'generator:home' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket"></i> Start Generating
+                        </a>
+                        <a href="/api/" class="btn btn-outline-primary btn-lg ms-3">
+                            <i class="fas fa-code"></i> API Documentation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

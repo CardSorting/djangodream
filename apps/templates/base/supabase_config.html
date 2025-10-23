@@ -1,0 +1,12 @@
+<!-- Supabase Configuration for Frontend -->
+<script>
+    window.SUPABASE_URL = '{{ SUPABASE_URL }}';
+    window.SUPABASE_ANON_KEY = '{{ SUPABASE_ANON_KEY }}';
+    window.API_BASE_URL = '{% url "api:api_info" %}'.replace('/api/', '/api');
+</script>
+
+<!-- Supabase Client Library -->
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<!-- Custom Supabase Auth Client -->
+<script src="{% static 'js/supabase-auth.js' %}"></script>

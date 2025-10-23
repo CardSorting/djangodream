@@ -1,0 +1,298 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - AI Dream Bees{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-5 fw-bold">Dashboard</h1>
+                <a href="{% url 'generator:home' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> New Generation
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="card-title">{{ recent_tasks|length }}</h4>
+                            <p class="card-text">Total Generations</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-magic fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="card-title">{{ recent_tasks|length }}</h4>
+                            <p class="card-text">Completed</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="card-title">{{ favorites|length }}</h4>
+                            <p class="card-text">Favorites</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-heart fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4 class="card-title">2</h4>
+                            <p class="card-text">AI Models</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-brain fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Recent Generations -->
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history"></i> Recent Generations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_tasks %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Prompt</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for task in recent_tasks %}
+                                    <tr>
+                                        <td>
+                                            {% if task.task_type == 'image' %}
+                                                <span class="badge bg-primary">
+                                                    <i class="fas fa-image"></i> Image
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-danger">
+                                                    <i class="fas fa-video"></i> Video
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="text-truncate" style="max-width: 200px;" title="{{ task.prompt }}">
+                                                {{ task.prompt }}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if task.status == 'completed' %}
+                                                <span class="badge bg-success">Completed</span>
+                                            {% elif task.status == 'processing' %}
+                                                <span class="badge bg-warning">Processing</span>
+                                            {% elif task.status == 'failed' %}
+                                                <span class="badge bg-danger">Failed</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ task.created_at|date:"M d, Y H:i" }}</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                {% if task.status == 'completed' %}
+                                                    {% if task.task_type == 'image' and task.result_url %}
+                                                        <a href="{{ task.result_url }}" target="_blank" class="btn btn-outline-primary">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                    {% endif %}
+                                                    <button class="btn btn-outline-danger toggle-favorite" data-task-id="{{ task.id }}">
+                                                        <i class="fas fa-heart"></i>
+                                                    </button>
+                                                {% endif %}
+                                                <button class="btn btn-outline-info" onclick="showTaskDetails({{ task.id }})">
+                                                    <i class="fas fa-info"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-magic fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No generations yet</h5>
+                            <p class="text-muted">Start creating amazing AI content!</p>
+                            <a href="{% url 'generator:home' %}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Create Your First Generation
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Favorites -->
+        <div class="col-lg-4">
+            <div class="card shadow-lg">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-heart"></i> Favorites
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if favorites %}
+                        <div class="row g-3">
+                            {% for favorite in favorites %}
+                            <div class="col-12">
+                                <div class="card border-danger">
+                                    <div class="card-body p-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="card-title mb-0">
+                                                {% if favorite.task.task_type == 'image' %}
+                                                    <i class="fas fa-image text-primary"></i>
+                                                {% else %}
+                                                    <i class="fas fa-video text-danger"></i>
+                                                {% endif %}
+                                                {{ favorite.task.task_type|title }}
+                                            </h6>
+                                            <small class="text-muted">{{ favorite.created_at|date:"M d" }}</small>
+                                        </div>
+                                        <p class="card-text small text-truncate" title="{{ favorite.task.prompt }}">
+                                            {{ favorite.task.prompt }}
+                                        </p>
+                                        {% if favorite.task.status == 'completed' %}
+                                            {% if favorite.task.task_type == 'image' and favorite.task.result_url %}
+                                                <a href="{{ favorite.task.result_url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i> View
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-heart fa-2x text-muted mb-3"></i>
+                            <h6 class="text-muted">No favorites yet</h6>
+                            <p class="text-muted small">Add generations to your favorites to see them here.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Details Modal -->
+<div class="modal fade" id="taskDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Task Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="taskDetailsContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle favorite functionality
+    document.querySelectorAll('.toggle-favorite').forEach(button => {
+        button.addEventListener('click', async function() {
+            const taskId = this.dataset.taskId;
+            const icon = this.querySelector('i');
+            
+            try {
+                const response = await fetch(`/task/${taskId}/favorite/`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (data.is_favorite) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.classList.remove('btn-outline-danger');
+                        this.classList.add('btn-danger');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.classList.remove('btn-danger');
+                        this.classList.add('btn-outline-danger');
+                    }
+                }
+            } catch (error) {
+                console.error('Error toggling favorite:', error);
+            }
+        });
+    });
+});
+
+function showTaskDetails(taskId) {
+    // This would typically fetch task details via AJAX
+    // For now, we'll show a simple message
+    const modal = new bootstrap.Modal(document.getElementById('taskDetailsModal'));
+    document.getElementById('taskDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <i class="fas fa-info-circle fa-3x text-primary mb-3"></i>
+            <h5>Task ID: ${taskId}</h5>
+            <p class="text-muted">Detailed task information would be loaded here.</p>
+        </div>
+    `;
+    modal.show();
+}
+</script>
+{% endblock %}

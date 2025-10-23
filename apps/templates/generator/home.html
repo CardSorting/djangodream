@@ -1,0 +1,392 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}AI Dream Bees - Generate Amazing AI Content{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 100px 0;
+    }
+    
+    .feature-card {
+        transition: transform 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .generation-section {
+        background-color: #f8f9fa;
+        padding: 80px 0;
+    }
+    
+    .prompt-input {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .loading-spinner {
+        display: none;
+    }
+    
+    .result-container {
+        display: none;
+        margin-top: 30px;
+    }
+    
+    .result-image {
+        max-width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Generate Amazing AI Content</h1>
+                <p class="lead mb-4">Create stunning anime-style images and dynamic videos using cutting-edge AI technology. No technical knowledge required!</p>
+                <div class="d-flex gap-3">
+                    <a href="#image-generation" class="btn btn-light btn-lg">
+                        <i class="fas fa-image"></i> Generate Images
+                    </a>
+                    <a href="#video-generation" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-video"></i> Create Videos
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-magic fa-10x opacity-75"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Powerful AI Models</h2>
+                <p class="lead text-muted">Choose from our advanced AI models for different content types</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-palette fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">Animagine XL v3.1</h4>
+                        <p class="card-text">High-quality anime-style image generation using SDXL technology. Perfect for character design, artwork, and creative illustrations.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success"></i> 6.6GB SDXL-based model</li>
+                            <li><i class="fas fa-check text-success"></i> Anime-style artwork</li>
+                            <li><i class="fas fa-check text-success"></i> High resolution output</li>
+                            <li><i class="fas fa-check text-success"></i> No authentication required</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-film fa-3x text-danger"></i>
+                        </div>
+                        <h4 class="card-title">Wan2.2 Video Model</h4>
+                        <p class="card-text">Transform static images into dynamic videos. Create engaging content for social media, presentations, and creative projects.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success"></i> Image-to-video conversion</li>
+                            <li><i class="fas fa-check text-success"></i> Dynamic content generation</li>
+                            <li><i class="fas fa-check text-success"></i> Base64 video output</li>
+                            <li><i class="fas fa-check text-success"></i> Pay-per-use pricing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Image Generation Section -->
+<section id="image-generation" class="generation-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold">Generate Images</h2>
+                    <p class="lead text-muted">Create stunning anime-style images with just a text prompt</p>
+                </div>
+                
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <form id="image-generation-form">
+                            {% csrf_token %}
+                            <div class="mb-4">
+                                <label for="image-prompt" class="form-label fw-bold">
+                                    <i class="fas fa-edit"></i> Describe your image
+                                </label>
+                                <textarea 
+                                    class="form-control prompt-input" 
+                                    id="image-prompt" 
+                                    name="prompt" 
+                                    placeholder="e.g., 1girl, beautiful anime character, long flowing hair, magical forest background, detailed, high quality"
+                                    required
+                                ></textarea>
+                                <div class="form-text">Be descriptive for better results. Include style, character details, and setting.</div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-magic"></i> Generate Image
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Loading Spinner -->
+                        <div class="loading-spinner text-center mt-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Generating...</span>
+                            </div>
+                            <p class="mt-2">Generating your image... This may take a few minutes.</p>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div class="result-container">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i> Image generated successfully!
+                            </div>
+                            <div class="text-center">
+                                <img id="generated-image" class="result-image" alt="Generated Image">
+                                <div class="mt-3">
+                                    <a id="download-link" class="btn btn-success" download>
+                                        <i class="fas fa-download"></i> Download Image
+                                    </a>
+                                    <button id="favorite-btn" class="btn btn-outline-danger">
+                                        <i class="fas fa-heart"></i> Add to Favorites
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Generation Section -->
+<section id="video-generation" class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold">Generate Videos</h2>
+                    <p class="lead text-muted">Transform images into dynamic videos with AI</p>
+                </div>
+                
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <form id="video-generation-form">
+                            {% csrf_token %}
+                            <div class="mb-4">
+                                <label for="video-image-url" class="form-label fw-bold">
+                                    <i class="fas fa-image"></i> Image URL
+                                </label>
+                                <input 
+                                    type="url" 
+                                    class="form-control" 
+                                    id="video-image-url" 
+                                    name="image_url" 
+                                    placeholder="https://example.com/your-image.jpg"
+                                    required
+                                >
+                                <div class="form-text">Provide a URL to an image that will be used as the starting frame.</div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="video-prompt" class="form-label fw-bold">
+                                    <i class="fas fa-edit"></i> Video description
+                                </label>
+                                <textarea 
+                                    class="form-control prompt-input" 
+                                    id="video-prompt" 
+                                    name="prompt" 
+                                    placeholder="e.g., a beautiful landscape video with flowing water and gentle wind"
+                                    required
+                                ></textarea>
+                                <div class="form-text">Describe the motion and effects you want in the video.</div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-danger btn-lg">
+                                    <i class="fas fa-video"></i> Generate Video
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Loading Spinner -->
+                        <div class="loading-spinner text-center mt-4">
+                            <div class="spinner-border text-danger" role="status">
+                                <span class="visually-hidden">Generating...</span>
+                            </div>
+                            <p class="mt-2">Generating your video... This may take several minutes.</p>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div class="result-container">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i> Video generated successfully!
+                            </div>
+                            <div class="text-center">
+                                <video id="generated-video" class="result-image" controls>
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="mt-3">
+                                    <a id="download-video-link" class="btn btn-success" download>
+                                        <i class="fas fa-download"></i> Download Video
+                                    </a>
+                                    <button id="favorite-video-btn" class="btn btn-outline-danger">
+                                        <i class="fas fa-heart"></i> Add to Favorites
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API Information -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-4">Developer API</h2>
+                <p class="lead mb-4">Integrate our AI generation capabilities into your own applications with our REST API.</p>
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="/api/" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-code"></i> API Documentation
+                    </a>
+                    <a href="{% url 'generator:about' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Image generation form
+    const imageForm = document.getElementById('image-generation-form');
+    const imageLoading = document.querySelector('#image-generation .loading-spinner');
+    const imageResult = document.querySelector('#image-generation .result-container');
+    
+    imageForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const prompt = document.getElementById('image-prompt').value;
+        if (!prompt.trim()) return;
+        
+        // Show loading
+        imageLoading.style.display = 'block';
+        imageResult.style.display = 'none';
+        
+        try {
+            const response = await fetch('{% url "generator:generate_image" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({ prompt: prompt })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                document.getElementById('generated-image').src = data.image_url;
+                document.getElementById('download-link').href = data.image_url;
+                imageResult.style.display = 'block';
+            } else {
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            imageLoading.style.display = 'none';
+        }
+    });
+    
+    // Video generation form
+    const videoForm = document.getElementById('video-generation-form');
+    const videoLoading = document.querySelector('#video-generation .loading-spinner');
+    const videoResult = document.querySelector('#video-generation .result-container');
+    
+    videoForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const prompt = document.getElementById('video-prompt').value;
+        const imageUrl = document.getElementById('video-image-url').value;
+        
+        if (!prompt.trim() || !imageUrl.trim()) return;
+        
+        // Show loading
+        videoLoading.style.display = 'block';
+        videoResult.style.display = 'none';
+        
+        try {
+            const response = await fetch('{% url "generator:generate_video" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({ 
+                    prompt: prompt,
+                    image_url: imageUrl
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                // Convert base64 to blob URL
+                const videoBlob = new Blob([Uint8Array.from(atob(data.video_data), c => c.charCodeAt(0))], {type: 'video/mp4'});
+                const videoUrl = URL.createObjectURL(videoBlob);
+                
+                document.getElementById('generated-video').src = videoUrl;
+                document.getElementById('download-video-link').href = videoUrl;
+                videoResult.style.display = 'block';
+            } else {
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            videoLoading.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}
