@@ -218,8 +218,8 @@ def get_user(request):
                     'id': request.user.id,
                     'username': request.user.username,
                     'email': request.user.email,
-                    'first_name': request.user.first_name,
-                    'last_name': request.user.last_name,
+                    'first_name': request.user.full_name.split()[0] if request.user.full_name else '',
+                    'last_name': ' '.join(request.user.full_name.split()[1:]) if request.user.full_name and len(request.user.full_name.split()) > 1 else '',
                     'is_active': request.user.is_active,
                     'date_joined': request.user.date_joined.isoformat(),
                 }
@@ -360,8 +360,7 @@ def update_profile(request):
         
         if result['success']:
             # Update Django user
-            request.user.first_name = first_name
-            request.user.last_name = last_name
+            request.user.full_name = f"{first_name} {last_name}".strip() or None
             request.user.save()
             
             return JsonResponse({
@@ -370,8 +369,8 @@ def update_profile(request):
                 'user': {
                     'id': request.user.id,
                     'email': request.user.email,
-                    'first_name': request.user.first_name,
-                    'last_name': request.user.last_name,
+                    'first_name': request.user.full_name.split()[0] if request.user.full_name else '',
+                    'last_name': ' '.join(request.user.full_name.split()[1:]) if request.user.full_name and len(request.user.full_name.split()) > 1 else '',
                 }
             })
         else:

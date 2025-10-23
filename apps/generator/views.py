@@ -53,11 +53,19 @@ def dashboard(request):
 def generate_image(request):
     """Generate image using ComfyUI API"""
     try:
-        data = json.loads(request.body)
-        prompt = data.get('prompt', '').strip()
+        # Handle both JSON and form data
+        if request.content_type == 'application/json':
+            data = json.loads(request.body)
+            prompt = data.get('prompt', '').strip()
+        else:
+            prompt = request.POST.get('prompt', '').strip()
         
         if not prompt:
-            return JsonResponse({'error': 'Prompt is required'}, status=400)
+            if request.content_type == 'application/json':
+                return JsonResponse({'error': 'Prompt is required'}, status=400)
+            else:
+                messages.error(request, 'Prompt is required')
+                return redirect('generator:home')
         
         # Get or create CustomUser if authenticated
         custom_user = None
@@ -65,7 +73,7 @@ def generate_image(request):
             custom_user, created = CustomUser.objects.get_or_create(
                 email=request.user.email,
                 defaults={
-                    'full_name': f"{request.user.first_name} {request.user.last_name}".strip() or None,
+                    'full_name': request.user.full_name or None,
                     'subscription_plan': 'free',
                     'subscription_status': 'free'
                 }
@@ -91,12 +99,16 @@ def generate_image(request):
             generation.processing_time_ms = int(result.get('processing_time', 0) * 1000)  # Convert to milliseconds
             generation.save()
             
-            return JsonResponse({
-                'success': True,
-                'generation_id': generation.id,
-                'image_url': result['image_url'],
-                'processing_time': result.get('processing_time', 0)
-            })
+            if request.content_type == 'application/json':
+                return JsonResponse({
+                    'success': True,
+                    'generation_id': generation.id,
+                    'image_url': result['image_url'],
+                    'processing_time': result.get('processing_time', 0)
+                })
+            else:
+                messages.success(request, 'Image generation started successfully! Check your dashboard for updates.')
+                return redirect('generator:dashboard')
         else:
             generation.status = 'failed'
             generation.error_message = result.get('error', 'Unknown error')
@@ -117,14 +129,23 @@ def generate_image(request):
 def generate_video(request):
     """Generate video using RunPod API"""
     try:
-        data = json.loads(request.body)
-        prompt = data.get('prompt', '').strip()
-        image_url = data.get('image_url', '').strip()
+        # Handle both JSON and form data
+        if request.content_type == 'application/json':
+            data = json.loads(request.body)
+            prompt = data.get('prompt', '').strip()
+            image_url = data.get('image_url', '').strip()
+        else:
+            prompt = request.POST.get('prompt', '').strip()
+            image_url = request.POST.get('image_url', '').strip()
         
         if not prompt or not image_url:
-            return JsonResponse({
-                'error': 'Both prompt and image_url are required'
-            }, status=400)
+            if request.content_type == 'application/json':
+                return JsonResponse({
+                    'error': 'Both prompt and image_url are required'
+                }, status=400)
+            else:
+                messages.error(request, 'Both prompt and image URL are required')
+                return redirect('generator:home')
         
         # Get or create CustomUser if authenticated
         custom_user = None
@@ -132,7 +153,7 @@ def generate_video(request):
             custom_user, created = CustomUser.objects.get_or_create(
                 email=request.user.email,
                 defaults={
-                    'full_name': f"{request.user.first_name} {request.user.last_name}".strip() or None,
+                    'full_name': request.user.full_name or None,
                     'subscription_plan': 'free',
                     'subscription_status': 'free'
                 }

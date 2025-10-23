@@ -134,7 +134,7 @@
                 
                 <div class="card shadow-lg">
                     <div class="card-body p-4">
-                        <form id="image-generation-form">
+                        <form id="image-generation-form" action="{% url 'generator:generate_image' %}" method="post">
                             {% csrf_token %}
                             <div class="mb-4">
                                 <label for="image-prompt" class="form-label fw-bold">
@@ -201,7 +201,7 @@
                 
                 <div class="card shadow-lg">
                     <div class="card-body p-4">
-                        <form id="video-generation-form">
+                        <form id="video-generation-form" action="{% url 'generator:generate_video' %}" method="post">
                             {% csrf_token %}
                             <div class="mb-4">
                                 <label for="video-image-url" class="form-label fw-bold">
